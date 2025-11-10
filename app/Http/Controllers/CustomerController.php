@@ -244,4 +244,46 @@ class CustomerController extends Controller
         
         return back();
     }
+
+    /**
+     * Página mostrada quando customer está aguardando aprovação
+     */
+    public function approvalPending()
+    {
+        $user = auth()->user();
+        
+        if (!$user || $user->user_type !== 'customer') {
+            return redirect()->route('home');
+        }
+        
+        // Se já foi aprovado, redireciona para home
+        if ($user->approval_status === 'approved') {
+            return redirect()->route('home');
+        }
+        
+        $profile = $user->businessProfile;
+        
+        return view('frontend.user.approval_pending', compact('user', 'profile'));
+    }
+    
+    /**
+     * Página mostrada quando customer foi rejeitado
+     */
+    public function approvalRejected()
+    {
+        $user = auth()->user();
+        
+        if (!$user || $user->user_type !== 'customer') {
+            return redirect()->route('home');
+        }
+        
+        // Se já foi aprovado, redireciona para home
+        if ($user->approval_status === 'approved') {
+            return redirect()->route('home');
+        }
+        
+        $profile = $user->businessProfile;
+        
+        return view('frontend.user.approval_rejected', compact('user', 'profile'));
+    }
 }

@@ -543,3 +543,9 @@ Route::post("/proxypay/create-reference", "Payment\\ProxypayController@createRef
 Route::post("/proxypay/check-payment", "Payment\\ProxypayController@checkPayment")->name("proxypay.check-payment");
 
 // ========================================
+
+// Customer B2B Approval Status Pages
+Route::middleware(['auth'])->group(function () {
+    Route::get('/approval/pending', [CustomerController::class, 'approvalPending'])->name('user.approval.pending');
+    Route::get('/approval/rejected', [CustomerController::class, 'approvalRejected'])->name('user.approval.rejected');
+});
