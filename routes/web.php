@@ -549,3 +549,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/approval/pending', [CustomerController::class, 'approvalPending'])->name('user.approval.pending');
     Route::get('/approval/rejected', [CustomerController::class, 'approvalRejected'])->name('user.approval.rejected');
 });
+
+// B2B Business Registration
+Route::get('/register/business', [BusinessRegistrationController::class, 'showForm'])->name('business.register.form');
+Route::post('/register/business', [BusinessRegistrationController::class, 'register'])->name('business.register');

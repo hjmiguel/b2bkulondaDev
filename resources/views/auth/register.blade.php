@@ -51,6 +51,16 @@
                                 {{ translate('Register') }}
                             </button>
                         </form>
+                        <div class="text-center mt-3 p-3 bg-light rounded">
+                            <i class="las la-building text-primary" style="font-size: 32px;"></i>
+                            <p class="mb-2 font-weight-bold">{{ translate('Are you a business?') }}</p>
+                            <a href="{{ route('business.register.form') }}" class="btn btn-outline-primary">
+                                <i class="las la-briefcase"></i>
+                                {{ translate('Register as B2B Customer') }}
+                            </a>
+                            <p class="text-muted small mb-0 mt-2">{{ translate('Access wholesale prices and credit terms') }}</p>
+                        </div>
+
                         <div class="mt-3">
                             {{translate('Already have an account')}} ? <a href="{{route('login')}}" class="btn-link mar-rgt text-bold">{{translate('Sign In')}}</a>
                         </div>
