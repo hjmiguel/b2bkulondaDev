@@ -551,5 +551,5 @@ Route::middleware(['auth'])->group(function () {
 });
 
 // B2B Business Registration
-Route::get('/register/business', [BusinessRegistrationController::class, 'showForm'])->name('business.register.form');
-Route::post('/register/business', [BusinessRegistrationController::class, 'register'])->name('business.register');
+Route::get('/register/business', [App\Http\Controllers\BusinessRegistrationController::class, 'showForm'])->name('business.register.form');
+Route::post('/register/business', [App\Http\Controllers\BusinessRegistrationController::class, 'register'])->name('business.register');
