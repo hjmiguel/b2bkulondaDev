@@ -168,4 +168,36 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(Preorder::class);
     }
+
+    /**
+     * Relacionamento: Usuário tem um perfil de negócio (B2B)
+     */
+    public function businessProfile()
+    {
+        return $this->hasOne(BusinessProfile::class);
+    }
+
+    /**
+     * Verificar se o usuário é B2B (tem perfil de negócio)
+     */
+    public function isB2BCustomer()
+    {
+        return $this->businessProfile()->exists();
+    }
+
+    /**
+     * Verificar se o usuário B2B está aprovado
+     */
+    public function isB2BApproved()
+    {
+        return $this->isB2BCustomer() && $this->businessProfile->isApproved();
+    }
+
+    /**
+     * Verificar se pode acessar funcionalidades B2B
+     */
+    public function canAccessB2B()
+    {
+        return $this->approval_status === 'approved' && $this->isB2BApproved();
+    }
 }

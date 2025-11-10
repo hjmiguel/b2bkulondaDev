@@ -741,3 +741,13 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'admin', 'prevent-ba
 });
 
 Route::get('/system/sitemap-item-add/{item}', [AdminController::class, 'SitemapItems'])->name('sitemap_item_add');
+
+// Customer B2B Approval Routes
+Route::prefix('customer-approval')->name('customer_approval.')->controller(Admin\CustomerApprovalController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/{id}', 'show')->name('show');
+    Route::post('/{id}/approve', 'approve')->name('approve');
+    Route::post('/{id}/reject', 'reject')->name('reject');
+    Route::post('/{id}/request-info', 'requestInfo')->name('request_info');
+    Route::post('/{id}/update-credit', 'updateCredit')->name('update_credit');
+});
