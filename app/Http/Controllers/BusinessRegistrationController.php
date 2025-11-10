@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\BusinessProfile;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\B2B\RegistrationReceived;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -122,8 +124,8 @@ class BusinessRegistrationController extends Controller
             
             DB::commit();
             
-            // TODO: Enviar email de confirmação de registro
-            // Mail::to($user->email)->send(new B2BRegistrationReceived($profile));
+            // Enviar email de confirmação de registro
+            Mail::to($user->email)->send(new RegistrationReceived($user, $profile));
             
             // TODO: Notificar admin via email
             // Mail::to(config('mail.admin'))->send(new NewB2BApplication($profile));
