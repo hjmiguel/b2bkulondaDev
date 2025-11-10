@@ -100,8 +100,8 @@ git pull origin development
 
 ## 🔗 Links Úteis
 
-- **GitHub**: https://github.com/hjmiguel/b2bKulonda/tree/development
-- **Production**: https://github.com/hjmiguel/b2bKulonda/tree/main
+- **GitHub**: https://github.com/hjmiguel/b2bkulondaDev/
+- **Production**: https://github.com/hjmiguel/b2bkulondaDev/tree/main
 - **ProxyPay Sandbox**: https://app.sandbox.proxypay.co.ao
 
 ## 📞 Suporte
